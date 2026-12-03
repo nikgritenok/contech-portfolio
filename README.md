@@ -1,6 +1,6 @@
 # Portfolio — automatización para ingeniería
 
-Sitio estático bilingüe (inglés y español) con Astro. Las aplicaciones son propuestas conceptuales, no casos de éxito publicados. El canal de contacto sigue pendiente de confirmación.
+Sitio estático bilingüe (inglés y español) con Astro. Las aplicaciones son propuestas conceptuales, no casos de éxito publicados. El contacto disponible es WhatsApp.
 
 ## Desarrollo
 

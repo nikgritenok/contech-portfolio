@@ -14,6 +14,7 @@ test('build produces EN and ES pages with base-aware language links', () => {
     assert.ok(existsSync(path), `missing localized page ${locale}`);
     const html = readFileSync(path, 'utf8');
     assert.match(html, new RegExp(`<html lang="${locale}"`));
+    assert.ok(html.includes('https://wa.me/79089494245?s=p'), 'missing WhatsApp contact');
     assert.match(html, /href="\/contech-portfolio\/styles\.css"/);
     assert.match(html, /href="\/contech-portfolio\/en\/"/);
     assert.match(html, /href="\/contech-portfolio\/es\/"/);
