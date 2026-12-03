@@ -1,0 +1,61 @@
+---
+const en = Astro.props.lang === 'en';
+const fields = [
+  { name: 'employees', label: en ? 'Employees' : 'Empleados', value: 5, max: 1000000000, step: 1 },
+  { name: 'hours', label: en ? 'Hours per employee / week' : 'Horas por empleado / semana', value: 6, max: 168, step: 'any' },
+  { name: 'rate', label: en ? 'Hourly cost ($)' : 'Coste por hora ($)', value: 20, max: 1000000000, step: 'any' },
+  { name: 'automation', label: en ? 'Assumed automation (%)' : 'Automatización supuesta (%)', value: 30, max: 100, step: 'any' },
+  { name: 'setup', label: en ? 'One-time cost ($)' : 'Coste inicial ($)', value: 1000, max: 1000000000, step: 'any' },
+  { name: 'support', label: en ? 'Monthly support ($)' : 'Soporte mensual ($)', value: 200, max: 1000000000, step: 'any' },
+];
+---
+<section class="calculator section-pad" id="calculator" aria-labelledby="calculator-title">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">{en ? '03 / EXPLORE THE ASSUMPTIONS' : '03 / EXPLORE LOS SUPUESTOS'}</p><h2 id="calculator-title">{en ? <>Estimate the<br /><em>potential time.</em></> : <>Estime el<br /><em>tiempo potencial.</em></>}</h2></div><p>{en ? 'Explore a scenario, not a forecast. The initial values are illustrative examples, not service prices. Adjust them to your process.' : 'Explore un escenario, no una previsión. Los valores iniciales son ejemplos ilustrativos, no precios de servicios. Ajústelos a su proceso.'}</p></div>
+    <div class="calc-grid" data-calculator data-lang={en ? 'en' : 'es'}>
+      <form class="calc-form" novalidate>
+        <p class="calc-kicker">{en ? 'YOUR ASSUMPTIONS' : 'SUS SUPUESTOS'}</p>
+        {fields.map(field => <label class="calc-field"><span>{field.label}</span><input type="number" name={field.name} value={field.value} min="0" max={field.max} step={field.step} required inputmode="decimal" aria-describedby="calc-help" /></label>)}
+        <p id="calc-help" class="calc-help">{en ? 'Use non-negative numbers; employees must be whole, hours no more than 168 and automation no more than 100%.' : 'Use números no negativos; empleados debe ser entero, horas no más de 168 y automatización no más del 100 %.'}</p>
+        <p class="calc-error" role="status" hidden>{en ? 'Check all fields and enter valid values within the stated limits.' : 'Revise todos los campos e introduzca valores válidos dentro de los límites indicados.'}</p>
+      </form>
+      <div class="calc-results" aria-live="polite" aria-atomic="true">
+        <p class="calc-kicker">{en ? 'ILLUSTRATIVE MONTHLY ESTIMATE' : 'ESTIMACIÓN MENSUAL ILUSTRATIVA'}</p>
+        <div class="calc-result"><span>{en ? 'Potential hours freed / month' : 'Posibles horas liberadas / mes'}</span><strong data-result="hours">—</strong></div>
+        <div class="calc-result"><span>{en ? 'Imputed value of time / month' : 'Valor estimado del tiempo / mes'}</span><strong data-result="value">—</strong></div>
+        <div class="calc-result"><span>{en ? 'Difference after support / month' : 'Diferencia tras soporte / mes'}</span><strong data-result="net">—</strong></div>
+        <div class="calc-result"><span>{en ? 'Simple payback' : 'Recuperación simple'}</span><strong data-result="payback">—</strong></div>
+        <p class="calc-help">{en ? 'Monthly hours use 52/12 weeks. Simple payback divides the one-time cost by the positive monthly difference.' : 'Las horas mensuales usan 52/12 semanas. La recuperación simple divide el coste inicial entre la diferencia mensual positiva.'}</p>
+      </div>
+    </div>
+    <p class="calc-note">{en ? 'Time freed is not the same as monetary savings. The automation percentage is an assumption, not a guarantee. Review, staff support and other costs are not included; actual results depend on the process. Calculations stay in your browser and are not sent anywhere.' : 'El tiempo liberado no equivale a un ahorro monetario. El porcentaje de automatización es un supuesto, no una garantía. No se incluyen la revisión, el apoyo al personal ni otros gastos; los resultados reales dependen del proceso. Los cálculos permanecen en su navegador y no se envían a ningún lugar.'}</p>
+    <noscript><p>{en ? 'Enable JavaScript to calculate results.' : 'Active JavaScript para calcular los resultados.'}</p></noscript>
+  </div>
+</section>
+<script>
+  import { calculate } from '../scripts/calculator.js';
+  for (const root of document.querySelectorAll('[data-calculator]')) {
+    const form = root.querySelector('form');
+    const fields = [...form.querySelectorAll('input')];
+    const error = form.querySelector('.calc-error');
+    const results = root.querySelectorAll('[data-result]');
+    const es = root.dataset.lang === 'es';
+    const number = new Intl.NumberFormat(es ? 'es-ES' : 'en-US', { maximumFractionDigits: 2 });
+    function update() {
+      const valid = fields.every(field => field.validity.valid && field.value !== '');
+      fields.forEach(field => field.setAttribute('aria-invalid', String(!field.validity.valid || field.value === '')));
+      error.hidden = valid;
+      if (!valid) { results.forEach(result => result.textContent = '—'); return; }
+      const values = Object.fromEntries(fields.map(field => [field.name, field.valueAsNumber]));
+      const result = calculate(values);
+      for (const output of results) {
+        const key = output.dataset.result;
+        if (key === 'payback') output.textContent = result.payback === null ? (es ? 'No se recupera con estos supuestos' : 'Does not pay back under these assumptions') : `${number.format(result.payback)} ${es ? 'meses' : 'months'}`;
+        else output.textContent = (key === 'hours' ? '' : '$') + number.format(result[key]);
+      }
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', update);
+    update();
+  }
+</script>

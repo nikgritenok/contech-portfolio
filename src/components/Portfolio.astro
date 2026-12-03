@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Calculator from './Calculator.astro';
 const { lang } = Astro.props;
 const en = lang === 'en';
 const entries = (await getCollection('cases', entry => entry.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
@@ -33,8 +34,10 @@ const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (a
         <article class="project"><div class="project-index">{entry.data.index}</div><div class="project-body"><p class="project-type">{entry.data.type} <span>·</span> {en ? 'CONCEPT' : 'CONCEPTO'}</p><h3>{entry.data.title}<br />{entry.data.titleSecondLine}</h3><Content /><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div></div>{entry.data.visual === 'one' ? <div class="project-visual visual-one" aria-hidden="true"><div class="sheet sheet-back"><b></b><b></b><b></b></div><div class="sheet sheet-front"><b></b><b></b><b></b><b></b><b></b><span>↗</span></div></div> : <div class="project-visual visual-two" aria-hidden="true"><div class="file-stack"><div>PDF <span>01</span></div><div>PDF <span>02</span></div><div>PDF <span>03</span></div></div></div>}</article>
       ))}
       <p class="disclaimer">{en ? 'NOTE / These applications are working ideas; their scope and feasibility depend on each process.' : 'NOTA / Las aplicaciones se presentan como ideas de trabajo; su alcance y viabilidad dependen de cada proceso.'}</p>
+      <p><a class="calc-link" href="#calculator">{en ? 'Explore the time calculator ↓' : 'Explore la calculadora de tiempo ↓'}</a></p>
     </section>
-    <section class="contact section-pad" id="contacto"><div class="wrap contact-grid"><div><p class="eyebrow">{en ? '03 / NEXT STEP' : '03 / SIGUIENTE PASO'}</p><h2>{en ? <>Let’s talk about<br /><em>your real work.</em></> : <>Hablemos de<br /><em>su trabajo real.</em></>}</h2></div><div class="contact-content"><p>{en ? 'Is there a task your team repeats again and again? Let’s start by understanding it. You do not need to have a solution in mind.' : '¿Hay una tarea que su equipo repite una y otra vez? Empecemos por entenderla. No hace falta tener una solución definida.'}</p><div class="contact-placeholder"><span>{en ? 'CONTACT' : 'CONTACTO'}</span><strong><a href="https://wa.me/79089494245?s=p">WhatsApp ↗</a></strong><small>{en ? 'Send me a message on WhatsApp.' : 'Envíeme un mensaje por WhatsApp.'}</small></div></div></div></section>
+    <Calculator lang={lang} />
+    <section class="contact section-pad" id="contacto"><div class="wrap contact-grid"><div><p class="eyebrow">{en ? '04 / NEXT STEP' : '04 / SIGUIENTE PASO'}</p><h2>{en ? <>Let’s talk about<br /><em>your real work.</em></> : <>Hablemos de<br /><em>su trabajo real.</em></>}</h2></div><div class="contact-content"><p>{en ? 'Is there a task your team repeats again and again? Let’s start by understanding it. You do not need to have a solution in mind.' : '¿Hay una tarea que su equipo repite una y otra vez? Empecemos por entenderla. No hace falta tener una solución definida.'}</p><div class="contact-placeholder"><span>{en ? 'CONTACT' : 'CONTACTO'}</span><strong><a href="https://wa.me/79089494245?s=p">WhatsApp ↗</a></strong><small>{en ? 'Send me a message on WhatsApp.' : 'Envíeme un mensaje por WhatsApp.'}</small></div></div></div></section>
   </main>
   <footer class="wrap footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a><p>{en ? <>Automation for engineering<br />and construction.</> : <>Automatización para ingeniería<br />y construcción.</>}</p><a href="#inicio">{en ? 'BACK TO TOP ↑' : 'VOLVER ARRIBA ↑'}</a></footer>
 <script src="/src/scripts/language.js"></script>
