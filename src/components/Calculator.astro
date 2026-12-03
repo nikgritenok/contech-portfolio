@@ -1,10 +1,10 @@
 ---
 const en = Astro.props.lang === 'en';
 const fields = [
-  { name: 'employees', label: en ? 'Employees' : 'Empleados', value: 5, max: 1000000000, step: 1 },
-  { name: 'hours', label: en ? 'Hours per employee / week' : 'Horas por empleado / semana', value: 6, max: 168, step: 'any' },
-  { name: 'rate', label: en ? 'Hourly cost ($)' : 'Coste por hora ($)', value: 20, max: 1000000000, step: 'any' },
-  { name: 'automation', label: en ? 'Assumed automation (%)' : 'Automatización supuesta (%)', value: 30, max: 100, step: 'any' },
+  { name: 'employees', label: en ? 'Employees' : 'Empleados', value: 5, max: 1000000000, step: 1, sliderMax: 100, unit: en ? 'employees' : 'empleados' },
+  { name: 'hours', label: en ? 'Hours per employee / week' : 'Horas por empleado / semana', value: 6, max: 168, step: 'any', sliderMax: 40, unit: en ? 'hours/week' : 'horas/semana' },
+  { name: 'rate', label: en ? 'Hourly cost ($)' : 'Coste por hora ($)', value: 20, max: 1000000000, step: 'any', sliderMax: 200, unit: en ? '$/hour' : '$/hora' },
+  { name: 'automation', label: en ? 'Assumed automation (%)' : 'Automatización supuesta (%)', value: 30, max: 100, step: 'any', sliderMax: 100, unit: '%' },
   { name: 'setup', label: en ? 'One-time cost ($)' : 'Coste inicial ($)', value: 1000, max: 1000000000, step: 'any' },
   { name: 'support', label: en ? 'Monthly support ($)' : 'Soporte mensual ($)', value: 200, max: 1000000000, step: 'any' },
 ];
@@ -15,7 +15,7 @@ const fields = [
     <div class="calc-grid" data-calculator data-lang={en ? 'en' : 'es'}>
       <form class="calc-form" novalidate>
         <p class="calc-kicker">{en ? 'YOUR ASSUMPTIONS' : 'SUS SUPUESTOS'}</p>
-        {fields.map(field => <label class="calc-field"><span>{field.label}</span><input type="number" name={field.name} value={field.value} min="0" max={field.max} step={field.step} required inputmode="decimal" aria-describedby="calc-help" /></label>)}
+        {fields.map(field => <div class="calc-field"><label for={`calc-${field.name}`}>{field.label}</label><input id={`calc-${field.name}`} type="number" name={field.name} value={field.value} min="0" max={field.max} step={field.step} required inputmode="decimal" aria-describedby="calc-help" />{field.sliderMax !== undefined && <><input type="range" data-slider={field.name} min="0" max={field.sliderMax} step={field.step} value={field.value} aria-label={`${field.label} — ${en ? 'slider' : 'control deslizante'}`} aria-describedby={`range-${field.name}`} /><small id={`range-${field.name}`} class="calc-range-help">{en ? 'Slider range' : 'Rango del control'}: 0–{field.sliderMax} {field.unit}</small></>}</div>)}
         <p id="calc-help" class="calc-help">{en ? 'Use non-negative numbers; employees must be whole, hours no more than 168 and automation no more than 100%.' : 'Use números no negativos; empleados debe ser entero, horas no más de 168 y automatización no más del 100 %.'}</p>
         <p class="calc-error" role="status" hidden>{en ? 'Check all fields and enter valid values within the stated limits.' : 'Revise todos los campos e introduzca valores válidos dentro de los límites indicados.'}</p>
       </form>
@@ -36,7 +36,8 @@ const fields = [
   import { calculate } from '../scripts/calculator.js';
   for (const root of document.querySelectorAll('[data-calculator]')) {
     const form = root.querySelector('form');
-    const fields = [...form.querySelectorAll('input')];
+    const fields = [...form.querySelectorAll('input[type="number"]')];
+    const sliders = [...form.querySelectorAll('input[type="range"]')];
     const error = form.querySelector('.calc-error');
     const results = root.querySelectorAll('[data-result]');
     const es = root.dataset.lang === 'es';
@@ -55,7 +56,17 @@ const fields = [
       }
     }
     form.addEventListener('submit', event => event.preventDefault());
-    form.addEventListener('input', update);
+    form.addEventListener('input', event => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === 'range') {
+        const field = fields.find(field => field.name === target.dataset.slider);
+        if (field) field.value = target.value;
+      } else if (target instanceof HTMLInputElement && target.type === 'number' && target.value !== '') {
+        const slider = sliders.find(slider => slider.dataset.slider === target.name);
+        if (slider) slider.value = target.value;
+      }
+      update();
+    });
     update();
   }
 </script>

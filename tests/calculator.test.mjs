@@ -33,6 +33,12 @@ test('localized pages expose calculator inputs and assumption disclosures', asyn
     const html = readFileSync(`dist/${locale}/index.html`, 'utf8');
     assert.match(html, /id="calculator"/);
     for (const field of ['employees', 'hours', 'rate', 'automation', 'setup', 'support']) assert.match(html, new RegExp(`name="${field}"`));
+    const sliders = [...html.matchAll(/<input\b[^>]*type="range"[^>]*>/g)].map(match => match[0]);
+    assert.equal(sliders.length, 4, `${locale} has four range controls`);
+    for (const field of ['employees', 'hours', 'rate', 'automation']) {
+      assert.ok(sliders.some(slider => slider.includes(`data-slider="${field}"`) && slider.includes('aria-label=') && slider.includes('min="0"') && slider.includes('max=')), `${field} slider is labelled and bounded`);
+    }
+    assert.match(html, locale === 'en' ? /Slider range/ : /Rango del control/);
     assert.match(html, locale === 'en' ? /illustrative/ : /ilustrativ/i);
     assert.match(html, locale === 'en' ? /not the same as monetary savings/ : /no equivale a un ahorro monetario/);
   }
