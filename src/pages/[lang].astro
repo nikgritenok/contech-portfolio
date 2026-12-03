@@ -1,0 +1,6 @@
+---
+import Portfolio from '../components/Portfolio.astro';
+export function getStaticPaths() { return [{ params: { lang: "en" } }, { params: { lang: "es" } }]; }
+const { lang } = Astro.params;
+---
+<Portfolio lang={lang} />

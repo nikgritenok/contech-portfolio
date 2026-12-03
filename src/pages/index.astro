@@ -1,39 +1,22 @@
 ---
-import { getCollection, render } from 'astro:content';
-const entries = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
-const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (await render(entry)).Content })));
+const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="en" data-base={base}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Automatización aplicada a procesos de ingeniería y construcción. Un proceso concreto, diseñado alrededor de su equipo.">
   <meta name="theme-color" content="#f2f1e9">
-  <title>Nikita Gritsenko — Automatización para ingeniería</title>
-  <link rel="stylesheet" href="/styles.css">
+  <title>Choose your language / Elija su idioma — Nikita Gritsenko</title>
+  <link rel="stylesheet" href={`${base}styles.css`}>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="header wrap">
-    <a class="brand" href="#inicio" aria-label="Nikita Gritsenko, inicio"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a>
-    <nav aria-label="Navegación principal"><a href="#enfoque">Enfoque</a><a href="#ideas">Aplicaciones</a><a class="nav-contact" href="#contacto">Conversemos <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main id="contenido">
-    <section class="hero wrap" id="inicio">
-      <div class="hero-main"><p class="eyebrow"><span class="dot"></span> AUTOMATIZACIÓN PARA INGENIERÍA Y CONSTRUCCIÓN</p><h1>Menos trabajo<br>repetitivo.<br><em>Más criterio</em><br>de ingeniería.</h1><p class="hero-copy">Convierto tareas documentales y procesos manuales en flujos de trabajo más claros, para que su equipo pueda concentrarse en lo que requiere experiencia.</p><a class="button" href="#contacto">Hablemos de su proceso <span aria-hidden="true">↗</span></a></div>
-      <div class="hero-side" aria-hidden="true"><div class="drawing"><div class="drawing-grid"></div><div class="drawing-outer"><div class="drawing-inner"><span class="cross c1">+</span><span class="cross c2">+</span><span class="cross c3">+</span><span class="cross c4">+</span><div class="drawing-lines"><i></i><i></i><i></i><i></i><i></i></div></div></div><span class="drawing-label">PROCESO / ESTRUCTURA / CRITERIO</span></div><div class="side-note"><span>NOTA DE TRABAJO / 01</span><p>La tecnología es útil cuando se adapta al trabajo real.</p></div></div>
-      <div class="hero-footer"><span>INDEPENDIENTE · ENFOQUE PRÁCTICO</span><a href="#enfoque">DESCUBRIR EL ENFOQUE <span aria-hidden="true">↓</span></a></div>
-    </section>
-    <section class="intro section-pad" id="enfoque"><div class="wrap split"><div><p class="eyebrow">01 / EL ENFOQUE</p><h2>Empezar por<br><em>un proceso.</em></h2></div><div class="intro-content"><p class="lead">El trabajo de ingeniería ya es suficientemente complejo. Sus procesos no tienen por qué serlo más.</p><p>Desde mi experiencia en una empresa de ingeniería, conozco la importancia de trabajar con documentos, revisiones y criterios técnicos. Mi enfoque es identificar una tarea concreta y explorar cómo automatizarla sin perder la supervisión de las personas.</p><div class="principles"><div><span>01</span><strong>Entender</strong><p>Cómo trabaja su equipo y dónde aparece la fricción.</p></div><div><span>02</span><strong>Diseñar</strong><p>Un flujo acotado alrededor de una necesidad real.</p></div><div><span>03</span><strong>Revisar</strong><p>Validar el resultado con quienes conocen el proceso.</p></div></div></div></div></section>
-    <section class="applications section-pad wrap" id="ideas"><div class="section-heading"><div><p class="eyebrow">02 / POSIBLES APLICACIONES</p><h2>Del documento<br><em>a la decisión.</em></h2></div><p>Dos ideas de automatización para explorar junto a equipos técnicos. Son propuestas conceptuales, no casos de éxito publicados.</p></div>
-      {cases.map(({ entry, Content }) => (
-        <article class="project"><div class="project-index">{entry.data.index}</div><div class="project-body"><p class="project-type">{entry.data.type} <span>·</span> CONCEPTO</p><h3>{entry.data.title}<br />{entry.data.titleSecondLine}</h3><Content /><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div></div>{entry.data.visual === 'one' ? <div class="project-visual visual-one" aria-hidden="true"><div class="sheet sheet-back"><b></b><b></b><b></b></div><div class="sheet sheet-front"><b></b><b></b><b></b><b></b><b></b><span>↗</span></div></div> : <div class="project-visual visual-two" aria-hidden="true"><div class="file-stack"><div>PDF <span>01</span></div><div>PDF <span>02</span></div><div>PDF <span>03</span></div></div></div>}</article>
-      ))}
-      <p class="disclaimer">NOTA / Las aplicaciones se presentan como ideas de trabajo; su alcance y viabilidad dependen de cada proceso.</p>
-    </section>
-    <section class="contact section-pad" id="contacto"><div class="wrap contact-grid"><div><p class="eyebrow">03 / SIGUIENTE PASO</p><h2>Hablemos de<br><em>su trabajo real.</em></h2></div><div class="contact-content"><p>¿Hay una tarea que su equipo repite una y otra vez? Empecemos por entenderla. No hace falta tener una solución definida.</p><div class="contact-placeholder"><span>CONTACTO</span><strong>Canal de contacto por confirmar</strong><small>Este espacio se actualizará con un medio de contacto directo.</small></div></div></div></section>
+  <main class="language-landing wrap">
+    <a class="brand" href={`${base}en/`} data-lang-choice="en"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a>
+    <h1>Choose your language.<br><em lang="es">Elija su idioma.</em></h1>
+    <p>Continue in English or Spanish. / <span lang="es">Continúe en inglés o español.</span></p>
+    <div class="language-choices"><a class="button" href={`${base}en/`} lang="en" data-lang-choice="en">English ↗</a><a class="button" href={`${base}es/`} lang="es" data-lang-choice="es">Español ↗</a></div>
   </main>
-  <footer class="wrap footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a><p>Automatización para ingeniería<br>y construcción.</p><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+  <script src="/src/scripts/language.js"></script>
 </body>
 </html>

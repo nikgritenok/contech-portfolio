@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const root = resolve(import.meta.dirname, '..');
+
+test('build produces EN and ES pages with base-aware language links', () => {
+  const build = spawnSync('npm', ['run', 'build'], { cwd: root, encoding: 'utf8' });
+  assert.equal(build.status, 0, build.stdout + build.stderr);
+  for (const locale of ['en', 'es']) {
+    const path = join(root, 'dist', locale, 'index.html');
+    assert.ok(existsSync(path), `missing localized page ${locale}`);
+    const html = readFileSync(path, 'utf8');
+    assert.match(html, new RegExp(`<html lang="${locale}"`));
+    assert.match(html, /href="\/contech-portfolio\/styles\.css"/);
+    assert.match(html, /href="\/contech-portfolio\/en\/"/);
+    assert.match(html, /href="\/contech-portfolio\/es\/"/);
+    if (locale === 'en') {
+      assert.match(html, /Less repetitive work/);
+      assert.match(html, /A first look/);
+      assert.match(html, /Explore comparing/);
+      assert.doesNotMatch(html, /Una primera mirada/);
+    } else {
+      assert.match(html, /Menos trabajo/);
+      assert.match(html, /Una primera mirada/);
+      assert.match(html, /Explorar la comparación/);
+      assert.doesNotMatch(html, /A first look/);
+    }
+  }
+});
