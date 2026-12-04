@@ -18,6 +18,11 @@ test('build produces EN and ES pages with base-aware language links', () => {
     assert.match(html, /href="\/contech-portfolio\/styles\.css"/);
     assert.match(html, /href="\/contech-portfolio\/en\/"/);
     assert.match(html, /href="\/contech-portfolio\/es\/"/);
+    const portrait = html.match(/<img[^>]*class="hero-portrait"[^>]*>/)?.[0];
+    assert.ok(portrait, `missing hero portrait for ${locale}`);
+    assert.match(portrait, /src="\/contech-portfolio\/portrait\.webp"/);
+    assert.ok(existsSync(join(root, 'dist', 'portrait.webp')), 'missing portrait asset');
+    assert.ok(portrait.includes(locale === 'en' ? 'alt="Portrait of Nikita Gritsenko"' : 'alt="Retrato de Nikita Gritsenko"'));
     if (locale === 'en') {
       assert.match(html, /Less repetitive work/);
       assert.match(html, /A first look/);
