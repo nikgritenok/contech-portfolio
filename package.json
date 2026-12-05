@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
     "@vercel/analytics": "^2.0.1",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "posthog-js": "^1.457.11"
   }
 }
