@@ -7,10 +7,10 @@ const cases = defineCollection({
     order: z.number().int().positive(),
     index: z.string(),
     type: z.string(),
+    company: z.string(),
     title: z.string(),
     titleSecondLine: z.string(),
     tags: z.array(z.string()),
-    visual: z.enum(['one', 'two']),
   }),
 });
 

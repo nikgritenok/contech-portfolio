@@ -25,14 +25,16 @@ test('build produces EN and ES pages with base-aware language links', () => {
     assert.ok(portrait.includes(locale === 'en' ? 'alt="Portrait of Nikita Gritsenko"' : 'alt="Retrato de Nikita Gritsenko"'));
     if (locale === 'en') {
       assert.match(html, /Less repetitive work/);
-      assert.match(html, /A first look/);
-      assert.match(html, /Explore comparing/);
-      assert.doesNotMatch(html, /Una primera mirada/);
+      assert.match(html, /Comparing quantities/);
+      assert.match(html, /A workflow using OpenWebUI/);
+      assert.match(html, /Work on analytics/);
+      assert.doesNotMatch(html, /Comparación de metrados/);
     } else {
       assert.match(html, /Menos trabajo/);
-      assert.match(html, /Una primera mirada/);
-      assert.match(html, /Explorar la comparación/);
-      assert.doesNotMatch(html, /A first look/);
+      assert.match(html, /Comparación de metrados/);
+      assert.match(html, /Se mostró a ingenieros/);
+      assert.match(html, /Trabajo en análisis/);
+      assert.doesNotMatch(html, /Comparing quantities/);
     }
   }
 });

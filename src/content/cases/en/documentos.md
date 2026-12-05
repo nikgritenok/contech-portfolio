@@ -1,10 +1,10 @@
 ---
 order: 2
 index: A / 02
-type: INFORMATION PREPARATION
-title: Documents ready
-titleSecondLine: for analysis.
-tags: [PDF files, Organization, Price analysis]
-visual: two
+type: INTERNAL KNOWLEDGE
+company: КДФП
+title: An internal
+titleSecondLine: AI chat.
+tags: [OpenWebUI, LDAP, Internal knowledge]
 ---
-Explore collecting and organizing PDF files to help prepare information for price analysis.
+Work on an internal AI chat using OpenWebUI and LDAP, exploring how employees can interact with a shared interface.

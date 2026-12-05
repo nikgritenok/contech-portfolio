@@ -1,10 +1,10 @@
 ---
 order: 2
 index: A / 02
-type: PREPARACIÓN DE INFORMACIÓN
-title: Documentos listos
-titleSecondLine: para el análisis.
-tags: [Archivos PDF, Organización, Análisis de precios]
-visual: two
+type: CONOCIMIENTO INTERNO
+company: КДФП
+title: Un chat de IA
+titleSecondLine: para uso interno.
+tags: [OpenWebUI, LDAP, Conocimiento interno]
 ---
-Explorar la recopilación y organización de archivos PDF para facilitar la preparación de información destinada al análisis de precios.
+Trabajo en un chat interno de IA con OpenWebUI y LDAP, explorando cómo los empleados pueden interactuar mediante una interfaz compartida.

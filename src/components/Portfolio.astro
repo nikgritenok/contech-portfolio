@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Calculator from './Calculator.astro';
+import Seo from './Seo.astro';
 const { lang } = Astro.props;
 const en = lang === 'en';
 const entries = (await getCollection('cases', entry => entry.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
@@ -11,9 +12,8 @@ const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (a
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content={en ? "Automation for engineering and construction processes. One concrete process, designed around your team." : "Automatización aplicada a procesos de ingeniería y construcción. Un proceso concreto, diseñado alrededor de su equipo."}>
+  <Seo lang={lang} />
   <meta name="theme-color" content="#f2f1e9">
-  <title>{en ? "Nikita Gritsenko — Automation for engineering" : "Nikita Gritsenko — Automatización para ingeniería"}</title>
   <link rel="stylesheet" href={`${import.meta.env.BASE_URL}styles.css`}>
 </head>
 <body>
@@ -29,11 +29,21 @@ const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (a
       <div class="hero-footer"><span>{en ? 'INDEPENDENT · PRACTICAL APPROACH' : 'INDEPENDIENTE · ENFOQUE PRÁCTICO'}</span><a href="#enfoque">{en ? 'EXPLORE THE APPROACH' : 'DESCUBRIR EL ENFOQUE'} <span aria-hidden="true">↓</span></a></div>
     </section>
     <section class="intro section-pad" id="enfoque"><div class="wrap split"><div><p class="eyebrow">{en ? '01 / THE APPROACH' : '01 / EL ENFOQUE'}</p><h2>{en ? <>Start with<br /><em>one process.</em></> : <>Empezar por<br /><em>un proceso.</em></>}</h2></div><div class="intro-content"><p class="lead">{en ? 'Engineering work is complex enough. Your processes do not need to make it harder.' : 'El trabajo de ingeniería ya es suficientemente complejo. Sus procesos no tienen por qué serlo más.'}</p><p>{en ? 'Through my experience at an engineering company, I understand the importance of documents, reviews and technical judgment. My approach is to identify a specific task and explore how to automate it without losing human oversight.' : 'Desde mi experiencia en una empresa de ingeniería, conozco la importancia de trabajar con documentos, revisiones y criterios técnicos. Mi enfoque es identificar una tarea concreta y explorar cómo automatizarla sin perder la supervisión de las personas.'}</p><div class="principles"><div><span>01</span><strong>{en ? 'Understand' : 'Entender'}</strong><p>{en ? 'How your team works and where friction occurs.' : 'Cómo trabaja su equipo y dónde aparece la fricción.'}</p></div><div><span>02</span><strong>{en ? 'Design' : 'Diseñar'}</strong><p>{en ? 'A focused workflow around a real need.' : 'Un flujo acotado alrededor de una necesidad real.'}</p></div><div><span>03</span><strong>{en ? 'Review' : 'Revisar'}</strong><p>{en ? 'Validate the result with the people who know the process.' : 'Validar el resultado con quienes conocen el proceso.'}</p></div></div></div></div></section>
-    <section class="applications section-pad wrap" id="ideas"><div class="section-heading"><div><p class="eyebrow">{en ? '02 / POSSIBLE APPLICATIONS' : '02 / POSIBLES APLICACIONES'}</p><h2>{en ? <>From document<br /><em>to decision.</em></> : <>Del documento<br /><em>a la decisión.</em></>}</h2></div><p>{en ? 'Two automation ideas to explore with technical teams. These are conceptual proposals, not published success stories.' : 'Dos ideas de automatización para explorar junto a equipos técnicos. Son propuestas conceptuales, no casos de éxito publicados.'}</p></div>
-      {cases.map(({ entry, Content }) => (
-        <article class="project"><div class="project-index">{entry.data.index}</div><div class="project-body"><p class="project-type">{entry.data.type} <span>·</span> {en ? 'CONCEPT' : 'CONCEPTO'}</p><h3>{entry.data.title}<br />{entry.data.titleSecondLine}</h3><Content /><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div></div>{entry.data.visual === 'one' ? <div class="project-visual visual-one" aria-hidden="true"><div class="sheet sheet-back"><b></b><b></b><b></b></div><div class="sheet sheet-front"><b></b><b></b><b></b><b></b><b></b><span>↗</span></div></div> : <div class="project-visual visual-two" aria-hidden="true"><div class="file-stack"><div>PDF <span>01</span></div><div>PDF <span>02</span></div><div>PDF <span>03</span></div></div></div>}</article>
-      ))}
-      <p class="disclaimer">{en ? 'NOTE / These applications are working ideas; their scope and feasibility depend on each process.' : 'NOTA / Las aplicaciones se presentan como ideas de trabajo; su alcance y viabilidad dependen de cada proceso.'}</p>
+    <section class="applications section-pad wrap" id="ideas"><div class="section-heading"><div><p class="eyebrow">{en ? '02 / SELECTED WORK' : '02 / TRABAJOS SELECCIONADOS'}</p><h2>{en ? <>From document<br /><em>to decision.</em></> : <>Del documento<br /><em>a la decisión.</em></>}</h2></div><p>{en ? 'Work on engineering documents, internal knowledge and tender analysis.' : 'Trabajo con documentación de ingeniería, conocimiento interno y análisis de licitaciones.'}</p></div>
+      <div class="case-slider" role="region" aria-label={en ? 'Selected work' : 'Trabajos seleccionados'}>
+        <div class="case-navigation" aria-label={en ? 'Choose a case' : 'Elegir un caso'}>
+          {cases.map(({ entry }, i) => <a href={`#case-${i + 1}`} aria-label={`${en ? 'View case' : 'Ver caso'} ${i + 1}: ${entry.data.title}`}>{String(i + 1).padStart(2, '0')}</a>)}
+        </div>
+        <div class="case-track" tabindex="0" aria-label={en ? 'Cases: scroll horizontally to explore' : 'Casos: desplácese horizontalmente para explorar'}>
+          {cases.map(({ entry, Content }, i) => (
+            <article class="case-card" id={`case-${i + 1}`} aria-labelledby={`case-title-${i + 1}`}>
+              <div class="case-card-top"><span class="case-company">{entry.data.company}</span><span class="project-index">{entry.data.index}</span></div>
+              <div class="case-card-main"><p class="project-type">{entry.data.type}</p><h3 id={`case-title-${i + 1}`}>{entry.data.title}<br />{entry.data.titleSecondLine}</h3><Content /></div>
+              <div class="case-card-bottom"><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div><span class="case-position">{String(i + 1).padStart(2, '0')} / {String(cases.length).padStart(2, '0')}</span></div>
+            </article>
+          ))}
+        </div>
+      </div>
       <p><a class="calc-link" href="#calculator">{en ? 'Explore the time calculator ↓' : 'Explore la calculadora de tiempo ↓'}</a></p>
     </section>
     <Calculator lang={lang} />
@@ -41,5 +51,9 @@ const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (a
   </main>
   <footer class="wrap footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a><p>{en ? <>Automation for engineering<br />and construction.</> : <>Automatización para ingeniería<br />y construcción.</>}</p><a href="#inicio">{en ? 'BACK TO TOP ↑' : 'VOLVER ARRIBA ↑'}</a></footer>
 <script src="/src/scripts/language.js"></script>
+<script>
+  import { inject } from '@vercel/analytics';
+  inject({ mode: import.meta.env.DEV ? 'development' : 'production' });
+</script>
 </body>
 </html>

@@ -2,9 +2,9 @@
 order: 1
 index: A / 01
 type: REVISIÓN DOCUMENTAL
-title: Una primera mirada
-titleSecondLine: a las discrepancias.
-tags: [Metrados, Documentación, Revisión humana]
-visual: one
+company: КДФП
+title: Comparación de metrados
+titleSecondLine: y documentación.
+tags: [Metrados, Documentación de proyecto, OpenWebUI]
 ---
-Explorar la comparación entre un metrado y la documentación del proyecto para señalar posibles diferencias que el equipo pueda revisar.
+Se mostró a ingenieros un flujo con OpenWebUI para comparar metrados con la documentación del proyecto, y sus comentarios fueron positivos. La comparación ayuda a revisar posibles discrepancias con supervisión humana.

@@ -1,0 +1,18 @@
+---
+const { lang } = Astro.props;
+const en = lang === 'en';
+const title = en ? 'Nikita Gritsenko — AI automation for engineering and construction' : 'Nikita Gritsenko — Automatización con IA para ingeniería y construcción';
+const description = en
+  ? 'AI automation for engineering and construction teams: document review, company knowledge and tender analysis.'
+  : 'Automatización con IA para equipos de ingeniería y construcción: revisión documental, conocimiento empresarial y análisis de licitaciones.';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Nikita Gritsenko', jobTitle: en ? 'AI automation specialist' : 'Especialista en automatización con IA', ...(canonical ? { url: canonical.href } : {}) };
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={en ? 'en_US' : 'es_ES'} />
+{canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /><link rel="alternate" hreflang="en" href={new URL('en/', Astro.site)} /><link rel="alternate" hreflang="es" href={new URL('es/', Astro.site)} /></>}
+<script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />

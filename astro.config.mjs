@@ -1,2 +1,5 @@
 import { defineConfig } from "astro/config";
-export default defineConfig({ base: "/" });
+import sitemap from '@astrojs/sitemap';
+
+const site = process.env.SITE_URL;
+export default defineConfig({ base: '/', site, integrations: site ? [sitemap()] : [] });
