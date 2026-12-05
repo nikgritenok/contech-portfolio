@@ -18,7 +18,7 @@ test('la compilación presenta los tres casos y refleja cambios en Markdown', ()
     const configPath = join(temp, 'astro.config.mjs');
     writeFileSync(configPath, readFileSync(configPath, 'utf8').replace("base: '/',", "base: '/', vite: { resolve: { preserveSymlinks: true } },"));
     const markers = ['Marcador ES 1', 'Marcador ES 2', 'Marcador ES 3', 'English marker 1', 'English marker 2', 'English marker 3'];
-    const beginnings = ['Se mostró a ingenieros', 'Trabajo en un chat', 'Trabajo en análisis', 'A workflow using OpenWebUI', 'Work on an internal', 'Work on analytics'];
+    const beginnings = ['Se mostró a ingenieros', 'En KDFP, una empresa', 'Trabajo en análisis', 'A workflow using OpenWebUI', 'At KDFP, an engineering company', 'Work on analytics'];
     cases.forEach((file, i) => {
       const path = join(temp, 'src/content/cases', file);
       const content = readFileSync(path, 'utf8');

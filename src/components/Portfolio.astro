@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const entries = (await getCollection('cases', entry => entry.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
 const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (await render(entry)).Content })));
-const companyLogos = { 'КДФП': { file: 'kdfp.webp', width: 256, height: 59 }, Atwinta: { file: 'atwinta.svg', width: 160, height: 35 } };
+const companyLogos = { 'КДФП': { file: 'kdfp.webp', width: 256, height: 59 }, Atwinta: { file: 'atwinta-en.svg', width: 136, height: 29 } };
 ---
 <!doctype html>
 <html lang={lang} data-base={import.meta.env.BASE_URL}>
@@ -20,6 +20,8 @@ const companyLogos = { 'КДФП': { file: 'kdfp.webp', width: 256, height: 59 }
   <Seo lang={lang} />
   <meta name="theme-color" content="#f2f1e9">
   <link rel="stylesheet" href={`${import.meta.env.BASE_URL}styles.css`}>
+  <link rel="stylesheet" href={`${import.meta.env.BASE_URL}services.css`}>
+  <link rel="stylesheet" href={`${import.meta.env.BASE_URL}case-gallery.css`}>
   <Analytics />
 </head>
 <body>
@@ -67,35 +69,53 @@ const companyLogos = { 'КДФП': { file: 'kdfp.webp', width: 256, height: 59 }
         <h2>{en ? 'Start with a real process, not a promise.' : 'Empecemos por un proceso real, no por una promesa.'}</h2>
         <p>{en ? 'From document review and internal knowledge to tender analysis, the right workflow starts with the task your team already knows.' : 'Desde la revisión documental y el conocimiento interno hasta el análisis de licitaciones, un buen flujo de trabajo comienza con una tarea que su equipo ya conoce.'}</p>
       </section>
+      <section class="service-discovery" aria-labelledby="services-heading">
+        <h2 id="services-heading">{en ? 'Explore the services' : 'Conozca los servicios'}</h2>
+        <div class="service-discovery-links">
+          <a href={`${import.meta.env.BASE_URL}${lang}/services/${en ? 'boq-verification' : 'verificacion-metrados'}/`}>{en ? 'Bill of quantities verification' : 'Verificación de metrados'} <span aria-hidden="true">↗</span></a>
+          <a href={`${import.meta.env.BASE_URL}${lang}/services/${en ? 'internal-ai-chat' : 'chat-ia-empresarial'}/`}>{en ? 'Internal AI chat for engineering teams' : 'Chat de IA para equipos de ingeniería'} <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
       <section class="projects" id="ideas" aria-labelledby="projects-heading">
-        <div class="section-intro"><h2 id="projects-heading">{en ? <>A closer look at<br /><em>the work.</em></> : <>Una mirada a<br /><em>los proyectos.</em></>}</h2><p>{en ? 'Three examples of work with engineering documents, internal knowledge and tenders.' : 'Tres ejemplos de trabajo con documentos de ingeniería, conocimiento interno y licitaciones.'}</p></div>
-        <div class="project-grid">
+        <div class="section-intro case-intro">
+          <h2 id="projects-heading">{en ? <>A closer look at<br /><em>the work.</em></> : <>Una mirada a<br /><em>los proyectos.</em></>}</h2>
+          <div class="case-controls" data-case-controls hidden>
+            <span class="case-count" aria-live="polite" aria-atomic="true"></span>
+            <button type="button" class="case-arrow" data-case-prev aria-label={en ? 'Previous project' : 'Proyecto anterior'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" /></svg></button>
+            <button type="button" class="case-arrow" data-case-next aria-label={en ? 'Next project' : 'Proyecto siguiente'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg></button>
+          </div>
+        </div>
+        <div class="case-gallery" data-case-gallery>
           {cases.map(({ entry, Content }, i) => (
-            <article class:list={['project', { featured: i === 0 }]} id={`case-${i + 1}`} aria-labelledby={`case-title-${i + 1}`}>
-              <div>
-                <p class="project-label">{entry.data.type} · {entry.data.company}</p>
-                <h3 id={`case-title-${i + 1}`}>{entry.data.title} {entry.data.titleSecondLine}</h3>
-                <Content />
-              </div>
-              {i === 0 ? (
-                <div class="project-visual">
-                  {companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company].file}`} width={companyLogos[entry.data.company].width} height={companyLogos[entry.data.company].height} alt={entry.data.company} /> : <span>{entry.data.company}</span>}
-                  <strong>{en ? <>Documents in.<br />Review supported.</> : <>Documentos de entrada.<br />Apoyo a la revisión.</>}</strong>
-                  <p>{entry.data.tags.join(' · ')}</p>
+            <article class="case-slide" data-case-slide id={`case-${i + 1}`} aria-labelledby={`case-title-${i + 1}`}>
+              <div class="case-media" aria-label={en ? 'Space reserved for a project screenshot' : 'Espacio reservado para una captura del proyecto'}>
+                <div class="case-media-placeholder">
+                  <span>{entry.data.company}</span>
+                  <strong>{en ? 'Project image coming soon' : 'Imagen del proyecto próximamente'}</strong>
                 </div>
-              ) : (
-                <div class="project-company">{companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company].file}`} width={companyLogos[entry.data.company].width} height={companyLogos[entry.data.company].height} alt={entry.data.company} /> : entry.data.company}</div>
-              )}
+              </div>
+              <div class="case-detail">
+                <div>
+                  <p class="case-type">{entry.data.type} · {entry.data.company}</p>
+                  <h3 id={`case-title-${i + 1}`}>{entry.data.title} {entry.data.titleSecondLine}</h3>
+                  <div class="case-copy"><Content /></div>
+                </div>
+                <div class="case-meta">
+                  {companyLogos[entry.data.company] && <img class="case-logo" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company].file}`} width={companyLogos[entry.data.company].width} height={companyLogos[entry.data.company].height} alt={entry.data.company} />}
+                  <div class="case-tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div>
+                  {i < 2 && <a class="primary" href={`${import.meta.env.BASE_URL}${lang}/services/${i === 0 ? (en ? 'boq-verification' : 'verificacion-metrados') : (en ? 'internal-ai-chat' : 'chat-ia-empresarial')}/`}>{en ? 'Explore the service' : 'Conozca el servicio'} <span aria-hidden="true">↗</span></a>}
+                </div>
+              </div>
             </article>
           ))}
         </div>
-        <p><a class="calc-link" href="#calculator">{en ? 'Explore the time calculator' : 'Explore la calculadora de tiempo'} ↗</a></p>
+        <div class="case-dots" data-case-dots hidden aria-label={en ? 'Choose a project' : 'Elegir un proyecto'}></div>
       </section>
       <Calculator lang={lang} />
       <section class="contact" id="contacto"><div><h2>{en ? <>Let’s talk about<br /><em>your real work.</em></> : <>Hablemos de<br /><em>su trabajo real.</em></>}</h2><p>{en ? 'Is there a task your team repeats again and again? Let’s start by understanding it.' : '¿Hay una tarea que su equipo repite una y otra vez? Empecemos por entenderla.'}</p></div><a class="primary" href="https://wa.me/79089494245?s=p">{en ? 'Message me on WhatsApp' : 'Escríbame por WhatsApp'} <span aria-hidden="true">↗</span></a></section>
     </main>
     <footer class="footer"><span>Nikita Gritsenko</span><span>{en ? 'AI for engineering work' : 'IA para el trabajo de ingeniería'}</span><a href="#inicio">{en ? 'Back to top' : 'Volver arriba'} ↑</a></footer>
   </div>
-<script>import '../scripts/language.js'; import '../scripts/interface.js'; import '../scripts/analytics.js';</script>
+<script>import '../scripts/language.js'; import '../scripts/interface.js'; import '../scripts/analytics.js'; import '../scripts/case-gallery.js';</script>
 </body>
 </html>

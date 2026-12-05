@@ -1,34 +1,27 @@
 ---
 const en = Astro.props.lang === 'en';
 const fields = [
-  { name: 'employees', label: en ? 'Employees' : 'Empleados', value: 5, max: 1000000000, step: 1, sliderMax: 100, unit: en ? 'employees' : 'empleados' },
-  { name: 'hours', label: en ? 'Hours per employee / week' : 'Horas por empleado / semana', value: 6, max: 168, step: 'any', sliderMax: 40, unit: en ? 'hours/week' : 'horas/semana' },
-  { name: 'rate', label: en ? 'Hourly cost ($)' : 'Coste por hora ($)', value: 20, max: 1000000000, step: 'any', sliderMax: 200, unit: en ? '$/hour' : '$/hora' },
-  { name: 'automation', label: en ? 'Assumed automation (%)' : 'Automatización supuesta (%)', value: 30, max: 100, step: 'any', sliderMax: 100, unit: '%' },
-  { name: 'setup', label: en ? 'One-time cost ($)' : 'Coste inicial ($)', value: 1000, max: 1000000000, step: 'any' },
-  { name: 'support', label: en ? 'Monthly support ($)' : 'Soporte mensual ($)', value: 200, max: 1000000000, step: 'any' },
+  { name: 'employees', label: en ? 'Employees' : 'Empleados', value: 5, max: 1000000000, step: 1, sliderMax: 100 },
+  { name: 'hours', label: en ? 'Hours per employee / week' : 'Horas por empleado / semana', value: 6, max: 168, step: 'any', sliderMax: 40 },
+  { name: 'rate', label: en ? 'Hourly cost ($)' : 'Coste por hora ($)', value: 20, max: 1000000000, step: 'any', sliderMax: 200 },
+  { name: 'automation', label: en ? 'Assumed automation (%)' : 'Automatización supuesta (%)', value: 30, max: 100, step: 'any', sliderMax: 100 },
 ];
 ---
 <section class="calculator section-pad" id="calculator" aria-labelledby="calculator-title">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">{en ? 'Explore the assumptions' : 'Explore los supuestos'}</p><h2 id="calculator-title">{en ? <>Estimate the<br />potential time.</> : <>Estime el<br />tiempo potencial.</>}</h2></div><p>{en ? 'Explore a scenario, not a forecast. The initial values are illustrative examples, not service prices. Adjust them to your process.' : 'Explore un escenario, no una previsión. Los valores iniciales son ejemplos ilustrativos, no precios de servicios. Ajústelos a su proceso.'}</p></div>
+    <div class="section-heading"><div><p class="eyebrow">{en ? 'Explore the assumptions' : 'Explore los supuestos'}</p><h2 id="calculator-title">{en ? <>Estimate the<br />potential time.</> : <>Estime el<br />tiempo potencial.</>}</h2></div></div>
     <div class="calc-grid" data-calculator data-lang={en ? 'en' : 'es'}>
       <form class="calc-form" novalidate>
         <p class="calc-kicker">{en ? 'YOUR ASSUMPTIONS' : 'SUS SUPUESTOS'}</p>
-        {fields.map(field => <div class="calc-field"><label for={`calc-${field.name}`}>{field.label}</label><input id={`calc-${field.name}`} type="number" name={field.name} value={field.value} min="0" max={field.max} step={field.step} required inputmode="decimal" aria-describedby="calc-help" />{field.sliderMax !== undefined && <><input type="range" data-slider={field.name} min="0" max={field.sliderMax} step={field.step} value={field.value} aria-label={`${field.label} — ${en ? 'slider' : 'control deslizante'}`} aria-describedby={`range-${field.name}`} /><small id={`range-${field.name}`} class="calc-range-help">{en ? 'Slider range' : 'Rango del control'}: 0–{field.sliderMax} {field.unit}</small></>}</div>)}
-        <p id="calc-help" class="calc-help">{en ? 'Use non-negative numbers; employees must be whole, hours no more than 168 and automation no more than 100%.' : 'Use números no negativos; empleados debe ser entero, horas no más de 168 y automatización no más del 100 %.'}</p>
-        <p class="calc-error" role="status" hidden>{en ? 'Check all fields and enter valid values within the stated limits.' : 'Revise todos los campos e introduzca valores válidos dentro de los límites indicados.'}</p>
+        {fields.map(field => <div class="calc-field"><label for={`calc-${field.name}`}>{field.label}</label><input id={`calc-${field.name}`} type="number" name={field.name} value={field.value} min="0" max={field.max} step={field.step} required inputmode="decimal" aria-describedby="calc-error" /><input type="range" data-slider={field.name} min="0" max={field.sliderMax} step={field.step} value={field.value} aria-label={`${field.label} — ${en ? 'slider' : 'control deslizante'}`} /></div>)}
+        <p id="calc-error" class="calc-error" role="status" hidden>{en ? 'Enter non-negative values: employees must be whole, hours at most 168, and automation at most 100%.' : 'Introduzca valores no negativos: empleados debe ser entero, horas como máximo 168 y automatización como máximo 100 %.'}</p>
       </form>
       <div class="calc-results" aria-live="polite" aria-atomic="true">
-        <p class="calc-kicker">{en ? 'ILLUSTRATIVE MONTHLY ESTIMATE' : 'ESTIMACIÓN MENSUAL ILUSTRATIVA'}</p>
+        <p class="calc-kicker">{en ? 'MONTHLY ESTIMATE' : 'ESTIMACIÓN MENSUAL'}</p>
         <div class="calc-result"><span>{en ? 'Potential hours freed / month' : 'Posibles horas liberadas / mes'}</span><strong data-result="hours">—</strong></div>
-        <div class="calc-result"><span>{en ? 'Imputed value of time / month' : 'Valor estimado del tiempo / mes'}</span><strong data-result="value">—</strong></div>
-        <div class="calc-result"><span>{en ? 'Difference after support / month' : 'Diferencia tras soporte / mes'}</span><strong data-result="net">—</strong></div>
-        <div class="calc-result"><span>{en ? 'Simple payback' : 'Recuperación simple'}</span><strong data-result="payback">—</strong></div>
-        <p class="calc-help">{en ? 'Monthly hours use 52/12 weeks. Simple payback divides the one-time cost by the positive monthly difference.' : 'Las horas mensuales usan 52/12 semanas. La recuperación simple divide el coste inicial entre la diferencia mensual positiva.'}</p>
+        <div class="calc-result"><span>{en ? 'Estimated value of time / month' : 'Valor estimado del tiempo / mes'}</span><strong data-result="value">—</strong></div>
       </div>
     </div>
-    <p class="calc-note">{en ? 'Time freed is not the same as monetary savings. The automation percentage is an assumption, not a guarantee. Review, staff support and other costs are not included; actual results depend on the process. Calculations stay in your browser and are not sent anywhere.' : 'El tiempo liberado no equivale a un ahorro monetario. El porcentaje de automatización es un supuesto, no una garantía. No se incluyen la revisión, el apoyo al personal ni otros gastos; los resultados reales dependen del proceso. Los cálculos permanecen en su navegador y no se envían a ningún lugar.'}</p>
     <noscript><p>{en ? 'Enable JavaScript to calculate results.' : 'Active JavaScript para calcular los resultados.'}</p></noscript>
   </div>
 </section>
@@ -51,8 +44,7 @@ const fields = [
       const result = calculate(values);
       for (const output of results) {
         const key = output.dataset.result;
-        if (key === 'payback') output.textContent = result.payback === null ? (es ? 'No se recupera con estos supuestos' : 'Does not pay back under these assumptions') : `${number.format(result.payback)} ${es ? 'meses' : 'months'}`;
-        else output.textContent = (key === 'hours' ? '' : '$') + number.format(result[key]);
+        output.textContent = (key === 'hours' ? '' : '$') + number.format(result[key]);
       }
     }
     form.addEventListener('submit', event => event.preventDefault());

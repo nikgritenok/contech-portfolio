@@ -37,4 +37,27 @@ test('build produces EN and ES pages with base-aware language links', () => {
       assert.doesNotMatch(html, /Comparing quantities/);
     }
   }
+  const services = [
+    { en: 'boq-verification', es: 'verificacion-metrados' },
+    { en: 'internal-ai-chat', es: 'chat-ia-empresarial' },
+  ];
+  const origin = 'https://www.nikgretenok.online';
+  const sitemap = readFileSync(join(root, 'dist', 'sitemap-0.xml'), 'utf8');
+  const robots = readFileSync(join(root, 'dist', 'robots.txt'), 'utf8');
+  assert.ok(robots.includes(`Sitemap: ${origin}/sitemap-index.xml`));
+  for (const service of services) {
+    for (const locale of ['en', 'es']) {
+      const path = `/${locale}/services/${service[locale]}/`;
+      const html = readFileSync(join(root, 'dist', path, 'index.html'), 'utf8');
+      const home = readFileSync(join(root, 'dist', locale, 'index.html'), 'utf8');
+      assert.ok(home.includes(`href="${path}"`), `home page does not link to ${path}`);
+      assert.ok(sitemap.includes(`${origin}${path}`), `sitemap omits ${path}`);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), `incorrect canonical for ${path}`);
+      assert.ok(html.includes(`hreflang="en" href="${origin}/en/services/${service.en}/"`));
+      assert.ok(html.includes(`hreflang="es" href="${origin}/es/services/${service.es}/"`));
+      assert.ok(html.includes(`href="/${locale === 'en' ? 'es' : 'en'}/services/${service[locale === 'en' ? 'es' : 'en']}/"`));
+      assert.ok(html.includes('https://wa.me/79089494245?s=p'));
+      assert.ok(html.includes('"@type":"Service"'));
+    }
+  }
 });

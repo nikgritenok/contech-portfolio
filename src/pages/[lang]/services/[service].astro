@@ -1,0 +1,80 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import boq from '../../../data/boq-service';
+import chat from '../../../data/chat-service';
+
+export function getStaticPaths() {
+  return [boq, chat].flatMap(service => (['en', 'es'] as const).map(lang => ({
+    params: { lang, service: service[lang].slug },
+    props: { service, lang },
+  })));
+}
+const { service, lang } = Astro.props;
+const en = lang === 'en';
+const content = service[lang];
+const base = import.meta.env.BASE_URL;
+const pagePath = (locale: 'en' | 'es') => `${base}${locale}/services/${service[locale].slug}/`;
+const canonical = new URL(pagePath(lang), Astro.site);
+const alternate = { en: new URL(pagePath('en'), Astro.site), es: new URL(pagePath('es'), Astro.site) };
+const other = service.key === 'boq' ? chat : boq;
+const schema = { '@context': 'https://schema.org', '@type': 'Service', name: content.title, description: content.description, url: canonical.href, provider: { '@type': 'Person', name: 'Nikita Gritsenko' } };
+---
+<!doctype html>
+<html lang={lang} data-base={base}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101118" />
+  <title>{content.title} | Nikita Gritsenko</title>
+  <meta name="description" content={content.description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={alternate.en} />
+  <link rel="alternate" hreflang="es" href={alternate.es} />
+  <link rel="alternate" hreflang="x-default" href={alternate.en} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={content.title} />
+  <meta property="og:description" content={content.description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={en ? 'en_US' : 'es_ES'} />
+  <link rel="icon" href={`${base}favicon.ico`} sizes="any" />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+  <link rel="stylesheet" href={`${base}styles.css`} />
+  <link rel="stylesheet" href={`${base}services.css`} />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <Analytics />
+</head>
+<body>
+  <a class="skip-link" href="#content">{en ? 'Skip to content' : 'Saltar al contenido'}</a>
+  <div class="shell service-shell">
+    <header class="header nav">
+      <a class="brand" href={`${base}${lang}/`}><span class="brand-mark" aria-hidden="true">NG</span><span>Nikita Gritsenko</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>{en ? 'Menu' : 'Menú'}</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="navlinks" id="main-nav" aria-label={en ? 'Main navigation' : 'Navegación principal'}>
+        <a href={`${base}${lang}/#ideas`}>{en ? 'Work' : 'Proyectos'}</a>
+        <a href="#process">{en ? 'Process' : 'Proceso'}</a>
+        <a href="#contact">{en ? 'Contact' : 'Contacto'}</a>
+        <span class="language-switch" aria-label="Language / Idioma"><a href={pagePath('en')} lang="en" data-lang-choice="en" aria-current={en ? 'page' : undefined}>EN</a><a href={pagePath('es')} lang="es" data-lang-choice="es" aria-current={!en ? 'page' : undefined}>ES</a></span>
+      </nav>
+      <a class="nav-cta" href="#contact">{en ? 'Let’s talk' : 'Conversemos'} <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="content">
+      <section class="service-hero">
+        <a class="service-back" href={`${base}${lang}/`}>← {en ? 'Home' : 'Inicio'}</a>
+        <p class="service-category">{content.eyebrow}</p>
+        <h1>{content.heading}</h1>
+        <p class="service-intro">{content.intro}</p>
+        <a class="primary" href="#contact">{en ? 'Discuss your process' : 'Hablemos de su proceso'} <span aria-hidden="true">↗</span></a>
+      </section>
+      <section class="service-section service-split"><div><h2>{content.problemTitle}</h2></div><p>{content.problem}</p></section>
+      <section class="service-section" id="process"><h2>{content.stepsTitle}</h2><ol class="service-steps">{content.steps.map((step: {title:string,text:string}, i:number) => <li><span class="service-number">{String(i + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}</ol></section>
+      <section class="service-section service-split"><div><h2>{content.outcomeTitle}</h2></div><p>{content.outcome}</p></section>
+      <section class="service-section service-split service-limits"><div><h2>{content.limitsTitle}</h2></div><p>{content.limits}</p></section>
+      <section class="contact" id="contact"><div><h2>{content.ctaTitle}</h2><p>{content.ctaText}</p><p class="service-privacy">{en ? 'Please do not send confidential project documents until we have agreed on a secure way to share them.' : 'No envíe documentación confidencial del proyecto hasta acordar una forma segura de compartirla.'}</p></div><a class="primary" href="https://wa.me/79089494245?s=p">{en ? 'Message me on WhatsApp' : 'Escríbame por WhatsApp'} <span aria-hidden="true">↗</span></a></section>
+      <aside class="service-related"><span>{en ? 'Explore another service' : 'Conozca otro servicio'}</span><a href={`${base}${lang}/services/${other[lang].slug}/`}>{other[lang].title} ↗</a></aside>
+    </main>
+    <footer class="footer"><span>Nikita Gritsenko</span><span>{en ? 'AI for engineering work' : 'IA para el trabajo de ingeniería'}</span><a href={`${base}${lang}/`}>{en ? 'Home' : 'Inicio'} ↑</a></footer>
+  </div>
+  <script>import '../../../scripts/language.js'; import '../../../scripts/interface.js'; import '../../../scripts/analytics.js';</script>
+</body>
+</html>

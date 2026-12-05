@@ -26,19 +26,4 @@ if (header && toggle && navigation) {
   window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
 }
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (!reducedMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      if (reducedMotion.matches) continue;
-      entry.target.animate(
-        [{ opacity: 0.85, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 550, easing: 'cubic-bezier(.16,1,.3,1)' }
-      );
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.project').forEach(project => observer.observe(project));
-}
 
