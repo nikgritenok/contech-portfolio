@@ -1,4 +1,5 @@
 ---
+import Analytics from '@vercel/analytics/astro';
 const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
@@ -9,6 +10,7 @@ const base = import.meta.env.BASE_URL;
   <meta name="theme-color" content="#f2f1e9">
   <title>Choose your language / Elija su idioma — Nikita Gritsenko</title>
   <link rel="stylesheet" href={`${base}styles.css`}>
+  <Analytics />
 </head>
 <body>
   <main class="language-landing wrap">
@@ -18,9 +20,5 @@ const base = import.meta.env.BASE_URL;
     <div class="language-choices"><a class="button" href={`${base}en/`} lang="en" data-lang-choice="en">English ↗</a><a class="button" href={`${base}es/`} lang="es" data-lang-choice="es">Español ↗</a></div>
   </main>
   <script src="/src/scripts/language.js"></script>
-  <script>
-    import { inject } from '@vercel/analytics';
-    inject({ mode: import.meta.env.DEV ? 'development' : 'production' });
-  </script>
 </body>
 </html>
