@@ -1,0 +1,23 @@
+# Nikita Gritsenko — AI automation for engineering and construction
+
+Independent AI automation specialist working with engineering and construction teams.
+The site is available in English and Spanish. Contact is via WhatsApp.
+
+## Pages
+
+- https://www.nikgretenok.online/en/: English version. Document review, company knowledge and tender analysis; illustrative time-savings calculator.
+- https://www.nikgretenok.online/es/: Spanish version. Revisión documental, conocimiento empresarial y análisis de licitaciones; calculadora ilustrativa de tiempo.
+
+## Possible applications (concepts, not published client cases)
+
+- Engineering document and quantity verification: finding discrepancies between quantity takeoffs and project documentation.
+- Document preparation for analysis: collecting and organizing data from PDFs to reduce manual work.
+- Tender analysis assistance.
+
+## Contact
+
+- WhatsApp: https://wa.me/79089494245?s=p
+
+## Notes
+
+- Calculator figures are illustrative assumptions, not forecasts or prices.

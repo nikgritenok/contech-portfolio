@@ -6,7 +6,19 @@ const description = en
   ? 'AI automation for engineering and construction teams: document review, company knowledge and tender analysis.'
   : 'Automatización con IA para equipos de ingeniería y construcción: revisión documental, conocimiento empresarial y análisis de licitaciones.';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Nikita Gritsenko', jobTitle: en ? 'AI automation specialist' : 'Especialista en automatización con IA', ...(canonical ? { url: canonical.href } : {}) };
+const ogImage = Astro.site ? new URL(en ? 'og-image.png' : 'og-image-es.png', Astro.site).href : undefined;
+const portrait = Astro.site ? new URL('portrait.webp', Astro.site).href : undefined;
+const knowsAbout = en
+  ? ['AI process automation', 'Engineering document review', 'Quantity comparison', 'Tender analysis', 'Internal knowledge systems']
+  : ['Automatización de procesos con IA', 'Revisión de documentación de ingeniería', 'Comparación de metrados', 'Análisis de licitaciones', 'Sistemas de conocimiento interno'];
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', name: 'Nikita Gritsenko', jobTitle: en ? 'AI automation specialist' : 'Especialista en automatización con IA', ...(canonical ? { url: canonical.href } : {}), ...(portrait ? { image: portrait } : {}), knowsAbout },
+    { '@type': 'WebSite', name: 'Nikita Gritsenko', ...(Astro.site ? { url: Astro.site.href } : {}), inLanguage: ['en', 'es'] },
+    { '@type': 'ProfessionalService', name: title, description, ...(canonical ? { url: canonical.href } : {}), provider: { '@type': 'Person', name: 'Nikita Gritsenko' } },
+  ],
+};
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -14,5 +26,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Nik
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:locale" content={en ? 'en_US' : 'es_ES'} />
+{ogImage && <><meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={title} /></>}
+<meta name="twitter:card" content="summary_large_image" />
 {canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /><link rel="alternate" hreflang="en" href={new URL('en/', Astro.site)} /><link rel="alternate" hreflang="es" href={new URL('es/', Astro.site)} /><link rel="alternate" hreflang="x-default" href={new URL('en/', Astro.site)} /></>}
-<script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+<script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
