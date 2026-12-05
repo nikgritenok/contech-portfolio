@@ -14,7 +14,7 @@ const knowsAbout = en
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Person', name: 'Nikita Gritsenko', jobTitle: en ? 'AI automation specialist' : 'Especialista en automatización con IA', ...(canonical ? { url: canonical.href } : {}), ...(portrait ? { image: portrait } : {}), knowsAbout },
+    { '@type': 'Person', name: 'Nikita Gritsenko', jobTitle: en ? 'AI automation specialist' : 'Especialista en automatización con IA', ...(canonical ? { url: canonical.href } : {}), ...(portrait ? { image: portrait } : {}), knowsAbout, sameAs: ['https://www.instagram.com/nikgretenok/'] },
     { '@type': 'WebSite', name: 'Nikita Gritsenko', ...(Astro.site ? { url: Astro.site.href } : {}), inLanguage: ['en', 'es'] },
     { '@type': 'ProfessionalService', name: title, description, ...(canonical ? { url: canonical.href } : {}), provider: { '@type': 'Person', name: 'Nikita Gritsenko' } },
   ],
