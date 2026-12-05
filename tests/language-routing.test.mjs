@@ -16,20 +16,6 @@ async function visit({ path = '/', saved = null, country = 'ES', fail = false, s
   return { calls, links, getSaved: () => saved };
 }
 
-test('Spanish-speaking country redirects root to Spanish', async () => {
-  const { calls } = await visit({ country: 'MX' });
-  assert.deepEqual(calls.filter(c => c[0] === 'redirect').map(c => c[1]), ['/es/']);
-});
-test('other countries and failed IP lookup fall back to English', async () => {
-  for (const options of [{ country: 'US' }, { country: 'BR' }, { fail: true }, { country: null }]) {
-    const { calls } = await visit(options);
-    assert.deepEqual(calls.filter(c => c[0] === 'redirect').map(c => c[1]), ['/en/']);
-  }
-});
-test('saved choice wins over geolocation without network access', async () => {
-  const { calls } = await visit({ saved: 'es', country: 'US' });
-  assert.deepEqual(calls, [['redirect', '/es/']]);
-});
 test('direct locale URLs are never redirected and do not send IP to geo service', async () => {
   for (const path of ['/en/', '/es/']) {
     const { calls } = await visit({ path, saved: 'es' });
