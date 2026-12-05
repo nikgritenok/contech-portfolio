@@ -14,7 +14,7 @@ npm run build
 npm run preview
 ```
 
-La compilación produce `dist/`. La base configurada es `/contech-portfolio/`; en desarrollo y preview abra esa ruta. Las páginas están en `/contech-portfolio/en/` y `/contech-portfolio/es/`.
+La compilación produce `dist/`. La base configurada es `/`; las páginas están en `/en/` y `/es/`.
 
 ## Idioma y privacidad
 
@@ -34,6 +34,6 @@ La compilación produce `dist/`. La base configurada es `/contech-portfolio/`; e
 
 Añada la misma propuesta en ambas carpetas con `order` único y variante `visual` permitida (`one` o `two`). Las pruebas modifican los Markdown en una copia temporal y verifican la salida de ambos idiomas. Sustituya el marcador de contacto solamente por un canal real y autorizado.
 
-## GitHub Pages
+## Despliegue (Vercel)
 
-El workflow `.github/workflows/deploy.yml` ejecuta `npm ci`, pruebas y compilación con Node 24, sube `dist/` y despliega mediante GitHub Actions en cada push a `main` o ejecución manual. El repositorio debe tener Pages habilitado con **Source: GitHub Actions** y acceso compatible con su plan/visibilidad; este workflow no cambia la visibilidad ni habilita Pages. La base está fijada al nombre de proyecto `contech-portfolio`; si se publica en otra ruta, actualice `astro.config.mjs`. No se configura ningún dominio personalizado.
+El proyecto de Vercel `gritsenko-nikita` está conectado al repositorio y despliega la rama `main`; el directorio raíz es la raíz del repositorio. La variable `SITE_URL` debe ser `https://www.nikgretenok.online` en Production (`www` es el dominio de producción y el apex redirige a él); `astro.config.mjs` usa ese valor como respaldo si la variable no está definida. No hay despliegue en GitHub Pages.

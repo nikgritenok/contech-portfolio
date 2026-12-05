@@ -14,5 +14,5 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Nik
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:locale" content={en ? 'en_US' : 'es_ES'} />
-{canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /><link rel="alternate" hreflang="en" href={new URL('en/', Astro.site)} /><link rel="alternate" hreflang="es" href={new URL('es/', Astro.site)} /></>}
+{canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /><link rel="alternate" hreflang="en" href={new URL('en/', Astro.site)} /><link rel="alternate" hreflang="es" href={new URL('es/', Astro.site)} /><link rel="alternate" hreflang="x-default" href={new URL('en/', Astro.site)} /></>}
 <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />

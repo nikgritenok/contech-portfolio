@@ -1,6 +1,7 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 const base = import.meta.env.BASE_URL;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 <!doctype html>
 <html lang="en" data-base={base}>
@@ -21,6 +22,8 @@ const base = import.meta.env.BASE_URL;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1e9">
   <title>Choose your language / Elija su idioma — Nikita Gritsenko</title>
+  <meta name="description" content="Nikita Gritsenko — AI automation for engineering and construction. Automatización con IA para ingeniería y construcción.">
+  {canonical && <><link rel="canonical" href={canonical} /><link rel="alternate" hreflang="en" href={new URL('en/', Astro.site)} /><link rel="alternate" hreflang="es" href={new URL('es/', Astro.site)} /><link rel="alternate" hreflang="x-default" href={new URL('en/', Astro.site)} /></>}
   <link rel="stylesheet" href={`${base}styles.css`}>
   <Analytics />
 </head>
@@ -31,6 +34,6 @@ const base = import.meta.env.BASE_URL;
     <p>Continue in English or Spanish. / <span lang="es">Continúe en inglés o español.</span></p>
     <div class="language-choices"><a class="button" href={`${base}en/`} lang="en" data-lang-choice="en">English ↗</a><a class="button" href={`${base}es/`} lang="es" data-lang-choice="es">Español ↗</a></div>
   </main>
-  <script src="/src/scripts/language.js"></script>
+<script>import '../scripts/language.js';</script>
 </body>
 </html>
