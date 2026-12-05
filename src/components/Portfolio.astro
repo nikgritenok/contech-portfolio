@@ -24,38 +24,78 @@ const companyLogos = { 'КДФП': 'kdfp.webp', Atwinta: 'atwinta.svg' };
 </head>
 <body>
   <a class="skip-link" href="#contenido">{en ? 'Skip to content' : 'Saltar al contenido'}</a>
-  <header class="header wrap">
-    <a class="brand" href="#inicio" aria-label={en ? "Nikita Gritsenko, home" : "Nikita Gritsenko, inicio"}><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>{en ? 'Menu' : 'Menú'}</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
-    <nav id="main-nav" aria-label={en ? "Main navigation" : "Navegación principal"}><a href="#enfoque">{en ? 'Approach' : 'Enfoque'}</a><a href="#ideas">{en ? 'Applications' : 'Aplicaciones'}</a><a class="nav-contact" href="#contacto">{en ? 'Let’s talk' : 'Conversemos'} <span aria-hidden="true">↗</span></a><span class="language-switch" aria-label="Language / Idioma"><a href={`${import.meta.env.BASE_URL}en/`} lang="en" data-lang-choice="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a><a href={`${import.meta.env.BASE_URL}es/`} lang="es" data-lang-choice="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a></span></nav>
-  </header>
-  <main id="contenido">
-    <section class="hero wrap" id="inicio">
-      <div class="hero-main"><div class="hero-identity"><img class="hero-portrait" src={`${import.meta.env.BASE_URL}portrait.webp`} alt={en ? 'Portrait of Nikita Gritsenko' : 'Retrato de Nikita Gritsenko'} width="480" height="480" /><span>Nikita Gritsenko</span></div><h1>{en ? <>Less repetitive work.<br /><em>More engineering</em><br />judgment.</> : <>Menos trabajo<br />repetitivo.<br /><em>Más criterio</em><br />de ingeniería.</>}</h1><p class="hero-copy">{en ? 'I turn document tasks and manual processes into clearer workflows, so your team can focus on work that calls for expertise.' : 'Convierto tareas documentales y procesos manuales en flujos de trabajo más claros, para que su equipo pueda concentrarse en lo que requiere experiencia.'}</p><a class="button" href="#contacto">{en ? 'Let’s discuss your process' : 'Hablemos de su proceso'} <span aria-hidden="true">↗</span></a></div>
-      <div class="hero-footer"><span>{en ? 'INDEPENDENT · PRACTICAL APPROACH' : 'INDEPENDIENTE · ENFOQUE PRÁCTICO'}</span><a href="#enfoque">{en ? 'EXPLORE THE APPROACH' : 'DESCUBRIR EL ENFOQUE'} <span aria-hidden="true">↓</span></a></div>
-    </section>
-    <section class="intro section-pad" id="enfoque"><div class="wrap split"><div><p class="eyebrow">{en ? '01 / THE APPROACH' : '01 / EL ENFOQUE'}</p><h2>{en ? <>Start with<br /><em>one process.</em></> : <>Empezar por<br /><em>un proceso.</em></>}</h2></div><div class="intro-content"><p class="lead">{en ? 'Engineering work is complex enough. Your processes do not need to make it harder.' : 'El trabajo de ingeniería ya es suficientemente complejo. Sus procesos no tienen por qué serlo más.'}</p><p>{en ? 'Through my experience at an engineering company, I understand the importance of documents, reviews and technical judgment. My approach is to identify a specific task and explore how to automate it without losing human oversight.' : 'Desde mi experiencia en una empresa de ingeniería, conozco la importancia de trabajar con documentos, revisiones y criterios técnicos. Mi enfoque es identificar una tarea concreta y explorar cómo automatizarla sin perder la supervisión de las personas.'}</p><div class="principles"><div><span>01</span><strong>{en ? 'Understand' : 'Entender'}</strong><p>{en ? 'How your team works and where friction occurs.' : 'Cómo trabaja su equipo y dónde aparece la fricción.'}</p></div><div><span>02</span><strong>{en ? 'Design' : 'Diseñar'}</strong><p>{en ? 'A focused workflow around a real need.' : 'Un flujo acotado alrededor de una necesidad real.'}</p></div><div><span>03</span><strong>{en ? 'Review' : 'Revisar'}</strong><p>{en ? 'Validate the result with the people who know the process.' : 'Validar el resultado con quienes conocen el proceso.'}</p></div></div></div></div></section>
-    <section class="applications section-pad wrap" id="ideas"><div class="section-heading"><div><p class="eyebrow">{en ? '02 / SELECTED WORK' : '02 / TRABAJOS SELECCIONADOS'}</p><h2>{en ? <>From document<br /><em>to decision.</em></> : <>Del documento<br /><em>a la decisión.</em></>}</h2></div><p>{en ? 'Work on engineering documents, internal knowledge and tender analysis.' : 'Trabajo con documentación de ingeniería, conocimiento interno y análisis de licitaciones.'}</p></div>
-      <div class="case-slider" role="region" aria-label={en ? 'Selected work' : 'Trabajos seleccionados'}>
-        <div class="case-navigation" aria-label={en ? 'Choose a case' : 'Elegir un caso'}>
-          {cases.map(({ entry }, i) => <a href={`#case-${i + 1}`} aria-label={`${en ? 'View case' : 'Ver caso'} ${i + 1}: ${entry.data.title}`}>{String(i + 1).padStart(2, '0')}</a>)}
+  <div class="shell">
+    <header class="header nav">
+      <a class="brand" href="#inicio" aria-label={en ? 'Nikita Gritsenko, home' : 'Nikita Gritsenko, inicio'}><span class="brand-mark" aria-hidden="true">NG</span><span>Nikita Gritsenko</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>{en ? 'Menu' : 'Menú'}</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+      <nav class="navlinks" id="main-nav" aria-label={en ? 'Main navigation' : 'Navegación principal'}>
+        <a href="#ejemplo">{en ? 'Example' : 'Ejemplo'}</a>
+        <a href="#enfoque">{en ? 'Approach' : 'Enfoque'}</a>
+        <a href="#ideas">{en ? 'Work' : 'Proyectos'}</a>
+        <a href="#calculator">{en ? 'Calculator' : 'Calculadora'}</a>
+        <span class="language-switch" aria-label="Language / Idioma"><a href={`${import.meta.env.BASE_URL}en/`} lang="en" data-lang-choice="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a><a href={`${import.meta.env.BASE_URL}es/`} lang="es" data-lang-choice="es" aria-current={lang === 'es' ? 'page' : undefined}>ES</a></span>
+      </nav>
+      <a class="nav-cta" href="#contacto">{en ? 'Let’s talk' : 'Conversemos'} <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="contenido">
+      <section id="inicio" class="hero">
+        <div class="identity"><img class="hero-portrait" src={`${import.meta.env.BASE_URL}portrait.webp`} alt={en ? 'Portrait of Nikita Gritsenko' : 'Retrato de Nikita Gritsenko'} width="40" height="40" /><span>{en ? 'Hi, I’m' : 'Hola, soy'} <strong>Nikita Gritsenko</strong></span></div>
+        <h1>{en ? <>Better tools for<br /><em>engineering work.</em></> : <>Mejores herramientas para<br /><em>el trabajo de ingeniería.</em></>}</h1>
+        <p class="lead">{en ? 'I help engineering teams work with documents, quantities and tenders using AI — with people in control.' : 'Ayudo a equipos de ingeniería a trabajar con documentos, mediciones y licitaciones mediante IA, manteniendo el control en manos de las personas.'}</p>
+        <div class="actions"><a class="primary" href="https://wa.me/79089494245?s=p">{en ? 'Discuss your process' : 'Hablemos de su proceso'} <span aria-hidden="true">↗</span></a><a class="secondary" href="#ejemplo">{en ? 'See an example' : 'Ver un ejemplo'} <span aria-hidden="true">↓</span></a></div>
+        <div class="demo-wrap" id="ejemplo">
+          <div class="demo-caption"><span>{en ? 'An example: checking quantities against project documents' : 'Un ejemplo: comprobar mediciones con la documentación del proyecto'}</span><span>{en ? 'Illustrative scenario' : 'Ejemplo ilustrativo'}</span></div>
+          <div class="demo">
+            <div class="demo-top"><h2>{en ? 'Document comparison' : 'Comparación de documentos'}</h2><span>{en ? 'Illustrative example' : 'Ejemplo ilustrativo'}</span></div>
+            <div class="demo-body">
+              <div class="source">
+                <p class="small-label">{en ? 'Documents to compare' : 'Documentos para comparar'}</p>
+                <div class="file"><div class="file-icon">PDF</div><div class="file-text"><strong>{en ? 'Project documentation' : 'Documentación del proyecto'}</strong><small>{en ? 'Drawings and specifications' : 'Planos y especificaciones'}</small></div></div>
+                <div class="file"><div class="file-icon">XLS</div><div class="file-text"><strong>{en ? 'Quantity takeoff' : 'Mediciones de obra'}</strong><small>{en ? 'List of work and quantities' : 'Relación de trabajos y cantidades'}</small></div></div>
+              </div>
+              <div class="results">
+                <div class="results-title"><p>{en ? 'What the comparison can surface' : 'Qué puede señalar la comparación'}</p><span class="status">{en ? 'For human review' : 'Para revisión humana'}</span></div>
+                <div class="result-row"><span>{en ? 'Differences in quantities' : 'Diferencias en las cantidades'}</span><small>{en ? 'Check against source' : 'Comprobar el origen'}</small></div>
+                <div class="result-row"><span>{en ? 'Items needing clarification' : 'Partidas que requieren aclaración'}</span><small>{en ? 'Review by engineer' : 'Revisión por un ingeniero'}</small></div>
+              </div>
+            </div>
+            <div class="demo-note">{en ? 'Concept illustration — not a screenshot or a live analysis.' : 'Ilustración conceptual: no es una captura de pantalla ni un análisis en directo.'}</div>
+          </div>
         </div>
-        <div class="case-track" tabindex="0" aria-label={en ? 'Cases: scroll horizontally to explore' : 'Casos: desplácese horizontalmente para explorar'}>
+      </section>
+      <section class="next" id="enfoque">
+        <h2>{en ? 'Start with a real process, not a promise.' : 'Empecemos por un proceso real, no por una promesa.'}</h2>
+        <p>{en ? 'From document review and internal knowledge to tender analysis, the right workflow starts with the task your team already knows.' : 'Desde la revisión documental y el conocimiento interno hasta el análisis de licitaciones, un buen flujo de trabajo comienza con una tarea que su equipo ya conoce.'}</p>
+      </section>
+      <section class="projects" id="ideas" aria-labelledby="projects-heading">
+        <div class="section-intro"><h2 id="projects-heading">{en ? <>A closer look at<br /><em>the work.</em></> : <>Una mirada a<br /><em>los proyectos.</em></>}</h2><p>{en ? 'Three examples of work with engineering documents, internal knowledge and tenders.' : 'Tres ejemplos de trabajo con documentos de ingeniería, conocimiento interno y licitaciones.'}</p></div>
+        <div class="project-grid">
           {cases.map(({ entry, Content }, i) => (
-            <article class="case-card" id={`case-${i + 1}`} aria-labelledby={`case-title-${i + 1}`}>
-              <div class="case-card-top"><div class="case-company">{companyLogos[entry.data.company] ? <img class="case-company-logo" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company]}`} alt={entry.data.company} /> : entry.data.company}</div><span class="project-index">{entry.data.index}</span></div>
-              <div class="case-card-main"><p class="project-type">{entry.data.type}</p><h3 id={`case-title-${i + 1}`}>{entry.data.title}<br />{entry.data.titleSecondLine}</h3><Content /></div>
-              <div class="case-card-bottom"><div class="tags">{entry.data.tags.map(tag => <span>{tag}</span>)}</div><span class="case-position">{String(i + 1).padStart(2, '0')} / {String(cases.length).padStart(2, '0')}</span></div>
+            <article class:list={['project', { featured: i === 0 }]} id={`case-${i + 1}`} aria-labelledby={`case-title-${i + 1}`}>
+              <div>
+                <p class="project-label">{entry.data.type} · {entry.data.company}</p>
+                <h3 id={`case-title-${i + 1}`}>{entry.data.title} {entry.data.titleSecondLine}</h3>
+                <Content />
+              </div>
+              {i === 0 ? (
+                <div class="project-visual">
+                  {companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company]}`} alt={entry.data.company} /> : <span>{entry.data.company}</span>}
+                  <strong>{en ? <>Documents in.<br />Review supported.</> : <>Documentos de entrada.<br />Apoyo a la revisión.</>}</strong>
+                  <p>{entry.data.tags.join(' · ')}</p>
+                </div>
+              ) : (
+                <div class="project-company">{companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company]}`} alt={entry.data.company} /> : entry.data.company}</div>
+              )}
             </article>
           ))}
         </div>
-      </div>
-      <p><a class="calc-link" href="#calculator">{en ? 'Explore the time calculator ↓' : 'Explore la calculadora de tiempo ↓'}</a></p>
-    </section>
-    <Calculator lang={lang} />
-    <section class="contact section-pad" id="contacto"><div class="wrap contact-grid"><div><p class="eyebrow">{en ? '04 / NEXT STEP' : '04 / SIGUIENTE PASO'}</p><h2>{en ? <>Let’s talk about<br /><em>your real work.</em></> : <>Hablemos de<br /><em>su trabajo real.</em></>}</h2></div><div class="contact-content"><p>{en ? 'Is there a task your team repeats again and again? Let’s start by understanding it. You do not need to have a solution in mind.' : '¿Hay una tarea que su equipo repite una y otra vez? Empecemos por entenderla. No hace falta tener una solución definida.'}</p><div class="contact-placeholder"><span>{en ? 'CONTACT' : 'CONTACTO'}</span><strong><a href="https://wa.me/79089494245?s=p">WhatsApp ↗</a></strong><small>{en ? 'Send me a message on WhatsApp.' : 'Envíeme un mensaje por WhatsApp.'}</small></div></div></div></section>
-  </main>
-  <footer class="wrap footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a><p>{en ? <>Automation for engineering<br />and construction.</> : <>Automatización para ingeniería<br />y construcción.</>}</p><a href="#inicio">{en ? 'BACK TO TOP ↑' : 'VOLVER ARRIBA ↑'}</a></footer>
+        <p><a class="calc-link" href="#calculator">{en ? 'Explore the time calculator' : 'Explore la calculadora de tiempo'} ↗</a></p>
+      </section>
+      <Calculator lang={lang} />
+      <section class="contact" id="contacto"><div><h2>{en ? <>Let’s talk about<br /><em>your real work.</em></> : <>Hablemos de<br /><em>su trabajo real.</em></>}</h2><p>{en ? 'Is there a task your team repeats again and again? Let’s start by understanding it.' : '¿Hay una tarea que su equipo repite una y otra vez? Empecemos por entenderla.'}</p></div><a class="primary" href="https://wa.me/79089494245?s=p">{en ? 'Message me on WhatsApp' : 'Escríbame por WhatsApp'} <span aria-hidden="true">↗</span></a></section>
+    </main>
+    <footer class="footer"><span>Nikita Gritsenko</span><span>{en ? 'AI for engineering work' : 'IA para el trabajo de ingeniería'}</span><a href="#inicio">{en ? 'Back to top' : 'Volver arriba'} ↑</a></footer>
+  </div>
 <script>import '../scripts/language.js'; import '../scripts/interface.js';</script>
 </body>
 </html>

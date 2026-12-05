@@ -26,19 +26,3 @@ if (header && toggle && navigation) {
   window.matchMedia('(min-width: 701px)').addEventListener('change', closeMenu);
 }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (!reduceMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
-  const targets = document.querySelectorAll('.intro .split > div, .applications .section-heading > *, .case-slider, .calculator .section-heading > *, .calc-grid, .contact-grid > div');
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      if (reduceMotion.matches) continue;
-      entry.target.animate([
-        { opacity: 0.35, transform: 'translateY(24px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 720, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-    }
-  }, { threshold: 0.12 });
-  targets.forEach(target => observer.observe(target));
-}
