@@ -14,6 +14,16 @@ if (!isLocal || new URLSearchParams(search).has('ph_local')) {
     session_recording: { maskTextInputs: true },
   });
 
+  // sendBeacon dies at the Vercel edge, so flush navigation-adjacent events
+  // via fetch+keepalive in the same tick instead of relying on unload flush.
+  function flushSync() {
+    try {
+      void posthog.flush('fetch').catch(() => {});
+    } catch {
+      /* best effort: interval flush covers the rest */
+    }
+  }
+
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
     const link = event.target.closest('a');
@@ -21,9 +31,13 @@ if (!isLocal || new URLSearchParams(search).has('ph_local')) {
     if (link.hostname === 'wa.me') {
       const location = link.closest('.hero') ? 'hero' : link.closest('#contacto') ? 'contact' : 'other';
       posthog.capture('whatsapp_click', { location });
+      flushSync();
       return;
     }
-    if (link.dataset.langChoice) posthog.capture('language_changed', { to: link.dataset.langChoice });
+    if (link.dataset.langChoice) {
+      posthog.capture('language_changed', { to: link.dataset.langChoice });
+      flushSync();
+    }
     if (link.getAttribute('href') === '#contacto') {
       posthog.capture('cta_click', { location: link.closest('header') ? 'nav' : 'other' });
     }
