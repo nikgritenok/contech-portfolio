@@ -58,3 +58,4 @@ html{scroll-padding-top:104px}
   @keyframes result-arrive{from{opacity:.7;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.footer a{padding:6px 0}
