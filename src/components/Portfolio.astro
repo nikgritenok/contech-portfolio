@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Calculator from './Calculator.astro';
 import Seo from './Seo.astro';
+import Analytics from '@vercel/analytics/astro';
 const { lang } = Astro.props;
 const en = lang === 'en';
 const entries = (await getCollection('cases', entry => entry.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
@@ -19,6 +20,7 @@ const companyLogos = { 'КДФП': 'kdfp.webp', Atwinta: 'atwinta.svg' };
   <Seo lang={lang} />
   <meta name="theme-color" content="#f2f1e9">
   <link rel="stylesheet" href={`${import.meta.env.BASE_URL}styles.css`}>
+  <Analytics />
 </head>
 <body>
   <a class="skip-link" href="#contenido">{en ? 'Skip to content' : 'Saltar al contenido'}</a>
@@ -54,9 +56,5 @@ const companyLogos = { 'КДФП': 'kdfp.webp', Atwinta: 'atwinta.svg' };
   </main>
   <footer class="wrap footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">N<span>G</span></span><span>Nikita<br>Gritsenko</span></a><p>{en ? <>Automation for engineering<br />and construction.</> : <>Automatización para ingeniería<br />y construcción.</>}</p><a href="#inicio">{en ? 'BACK TO TOP ↑' : 'VOLVER ARRIBA ↑'}</a></footer>
 <script src="/src/scripts/language.js"></script>
-<script>
-  import { inject } from '@vercel/analytics';
-  inject({ mode: import.meta.env.DEV ? 'development' : 'production' });
-</script>
 </body>
 </html>
