@@ -14,6 +14,9 @@ test('la compilación presenta los tres casos y refleja cambios en Markdown', ()
   try {
     cpSync(root, temp, { recursive: true, filter: source => !['.git', 'dist', '.astro', 'node_modules'].includes(source.split('/').at(-1)) });
     symlinkSync(join(root, 'node_modules'), join(temp, 'node_modules'), 'dir');
+    // Keep symlinked dependencies within this temporary project for Astro's module cache.
+    const configPath = join(temp, 'astro.config.mjs');
+    writeFileSync(configPath, readFileSync(configPath, 'utf8').replace("base: '/',", "base: '/', vite: { resolve: { preserveSymlinks: true } },"));
     const markers = ['Marcador ES 1', 'Marcador ES 2', 'Marcador ES 3', 'English marker 1', 'English marker 2', 'English marker 3'];
     const beginnings = ['Se mostró a ingenieros', 'Trabajo en un chat', 'Trabajo en análisis', 'A workflow using OpenWebUI', 'Work on an internal', 'Work on analytics'];
     cases.forEach((file, i) => {
