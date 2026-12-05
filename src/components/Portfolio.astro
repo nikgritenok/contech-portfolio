@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const entries = (await getCollection('cases', entry => entry.id.startsWith(`${lang}/`))).sort((a, b) => a.data.order - b.data.order);
 const cases = await Promise.all(entries.map(async entry => ({ entry, Content: (await render(entry)).Content })));
-const companyLogos = { 'КДФП': 'kdfp.webp', Atwinta: 'atwinta.svg' };
+const companyLogos = { 'КДФП': { file: 'kdfp.webp', width: 256, height: 59 }, Atwinta: { file: 'atwinta.svg', width: 160, height: 35 } };
 ---
 <!doctype html>
 <html lang={lang} data-base={import.meta.env.BASE_URL}>
@@ -79,12 +79,12 @@ const companyLogos = { 'КДФП': 'kdfp.webp', Atwinta: 'atwinta.svg' };
               </div>
               {i === 0 ? (
                 <div class="project-visual">
-                  {companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company]}`} alt={entry.data.company} /> : <span>{entry.data.company}</span>}
+                  {companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company].file}`} width={companyLogos[entry.data.company].width} height={companyLogos[entry.data.company].height} alt={entry.data.company} /> : <span>{entry.data.company}</span>}
                   <strong>{en ? <>Documents in.<br />Review supported.</> : <>Documentos de entrada.<br />Apoyo a la revisión.</>}</strong>
                   <p>{entry.data.tags.join(' · ')}</p>
                 </div>
               ) : (
-                <div class="project-company">{companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company]}`} alt={entry.data.company} /> : entry.data.company}</div>
+                <div class="project-company">{companyLogos[entry.data.company] ? <img class="company-mark" src={`${import.meta.env.BASE_URL}logos/${companyLogos[entry.data.company].file}`} width={companyLogos[entry.data.company].width} height={companyLogos[entry.data.company].height} alt={entry.data.company} /> : entry.data.company}</div>
               )}
             </article>
           ))}
